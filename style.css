@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Pacifico&display=swap');
+
+:root {
+  --bg-light: #fff5f6;
+  --bg-gradient: radial-gradient(circle at center, #ffffff 0%, #ffe5ec 60%, #ffc2d1 100%);
+  --pink-primary: #ff477e;
+  --pink-dark: #ff0a54;
+  --pink-soft: #ff85a1;
+  --pink-light: #fff0f3;
+  --magenta-accent: #f72585;
+  --text-dark: #4a0e17;
+  --text-muted: #8a5a65;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(255, 71, 126, 0.25);
+  --card-glow: 0 10px 30px rgba(255, 71, 126, 0.15);
+  --glow-pink: 0 0 20px rgba(255, 71, 126, 0.5);
+  --font-title: 'Pacifico', cursive;
+  --font-body: 'Nunito', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  cursor: none; /* Custom cute pink cursor */
+}
+
+body {
+  background: var(--bg-light);
+  background-image: var(--bg-gradient);
+  color: var(--text-dark);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+  padding: 1.5rem;
+}
+
+/* Simple Cozy Container */
+.simple-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 500px;
+  animation: fade-in 1s ease-out;
+}
+
+/* Cute Birthday Card */
+.birthday-card {
+  background: var(--card-bg);
+  border: 2px solid var(--card-border);
+  box-shadow: var(--card-glow);
+  border-radius: 28px;
+  padding: 2.8rem 2.2rem;
+  width: 100%;
+  text-align: center;
+  backdrop-filter: blur(12px);
+  transition: transform 0.3s ease, border-color 0.3s;
+}
+
+.birthday-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--pink-soft);
+  box-shadow: 0 15px 40px rgba(255, 71, 126, 0.25);
+}
+
+/* Cat Frame Container with Neon Pulse (Sized 230px) */
+.cat-frame-container {
+  position: relative;
+  width: 230px;
+  height: 230px;
+  margin: 0.8rem auto 1.8rem auto;
+  border-radius: 50%;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  animation: float-gif 3s ease-in-out infinite alternate, neon-pulse 2s infinite alternate;
+}
+
+.cat-frame-container:hover {
+  transform: scale(1.08) rotate(-2deg);
+}
+
+/* GIF Image Styling with Neon Tube Border */
+#cat-gif {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid #ffffff; /* Clean white neon tube center */
+  background: white;
+  pointer-events: auto;
+  transition: border-color 0.3s;
+}
+
+.birthday-title {
+  font-family: var(--font-title);
+  font-size: 2.8rem;
+  margin-bottom: 1.2rem;
+  background: linear-gradient(135deg, var(--pink-dark) 0%, var(--magenta-accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.birthday-wish {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+/* Footer styling */
+footer {
+  margin-top: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* Custom Interactive Cursor Trail styling */
+.cursor-trail {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  animation: trail-fade 0.5s linear forwards;
+}
+
+/* Click Floating Words styling */
+.floating-word {
+  position: fixed;
+  pointer-events: none;
+  font-family: var(--font-title);
+  color: var(--pink-dark);
+  font-size: 1.3rem;
+  text-shadow: 0 2px 8px rgba(255,255,255,0.8), 0 0 10px rgba(255, 71, 126, 0.4);
+  z-index: 9999;
+  animation: float-up-word 1.4s ease-out forwards;
+}
+
+/* Animation Keyframes */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float-gif {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-10px); }
+}
+
+/* Neon Glow heartbeat-like pulse */
+@keyframes neon-pulse {
+  0% {
+    box-shadow: 
+      0 0 8px #fff,
+      0 0 15px var(--pink-soft),
+      0 0 30px var(--pink-primary),
+      inset 0 0 10px rgba(255, 71, 126, 0.2);
+  }
+  100% {
+    box-shadow: 
+      0 0 12px #fff,
+      0 0 25px var(--pink-primary),
+      0 0 50px var(--magenta-accent),
+      inset 0 0 15px rgba(255, 71, 126, 0.3);
+  }
+}
+
+@keyframes trail-fade {
+  0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(0.2) rotate(90deg); opacity: 0; }
+}
+
+@keyframes float-up-word {
+  0% { transform: translate(-50%, 0) scale(0.6); opacity: 0; }
+  20% { opacity: 1; transform: translate(-50%, -20px) scale(1); }
+  100% { transform: translate(-50%, -100px) scale(0.85); opacity: 0; }
+}
+
+/* Click Wobble feedback */
+.cat-frame-container.clicked {
+  animation: click-shake 0.3s ease;
+}
+
+@keyframes click-shake {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.12) rotate(-2deg); }
+  75% { transform: scale(1.12) rotate(2deg); }
+}
